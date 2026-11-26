@@ -12,6 +12,9 @@ void renderRoomDetails(int floor, int room,
                        const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                        int entityCount);
 
+// Print the building architecture (map + legend) straight from the map file
+void renderBuildingFile(const char* filename);
+
 void renderAsciiBuilding(int playerFloor, int playerRoom);
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]);
 

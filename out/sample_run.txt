@@ -1,0 +1,455 @@
+
+========== SELECT STARTING ROOM ==========
+Enter floor number (1-5): Enter room number (1-4): 
+========================================
+  BUILDING ARCHITECTURE
+========================================
+GAME: THE LAST TRAIN                                                    
+        +-----------+-----------+-----------+-----------+          L2
+     |  | F5-R1     D F5-R2     D F5-R3     W F5-R4     |          |
+     |  |  7  ^     |           |     @     |   &       |          |
+S3---|  +-----------+-----------+-----------+-----------+          |
+     |  | F4-R1     W F4-R2     # F4-R3     D F4-R4     |          L2
+        | !         |   %    $  |     2     |           |          .
+        +-----------+-----------+-----------+-----------+          .
+     |  | F3-R1     L F3-R2     W F3-R3     D F3-R4     |          .
+     |  |           |   4     * |      ~    |  ;    (   |          .
+S2---|  +-----------+-----------+-----------+-----------+          .
+     |  | F2-R1     D F2-R2    L1 F2-R3     D F2-R4     |==========L2
+     |  |           |           |    \      |           |          
+S1---|  +-----------+-----------+-----------+-----------+          
+     |  | F1-R1     W F1-R2    L1 F1-R3     D F1-R4     |          
+     |  |           |    <      |           |     )     |         
+     |  +-----------+-----------+-----------+-----------+        
+
+D = Ordinary door
+W = Window
+L = Locked door (requires Master Key)
+# = Solid wall
+S1 = Staircase connecting F1-R1 and F2-R1
+S2 = Staircase connecting F2-R1 and F3-R1
+S3 = Staircase connecting F4-R1 and F5-R1
+L1 = Lift 1 (Floors 1 and 2)
+LIFT 2 = Lift 2 (Floors 2, 4 and 5)
+
+OBJECTS:
+
+< = Master Key 
+) = Energy Packs 
+\ = Emergency Toolkit 
+4 = Clue Digit 4 
+* = Fuse 
+~ = Cat 
+; = Control Panel 
+( = Lift Pass 
+! = Passenger 
+% = Medical Kit 
+$ = Emergency Access Card
+2 = Clue Digit 2
+7 = Clue Digit 7
+^ = Cabinet / Train Key
+@ = Cat Carrier 
+& = Observation Token 
+
+You start at F1-R2
+
+========================================
+          THE LAST TRAIN
+========================================
+Type HELP to see available commands.
+
+----------------------------------------
+Location: F1-R2
+Energy: 100 | Time: 50 | Score: 0
+
+Enter command: 
+AVAILABLE COMMANDS
+HELP                 - Show commands
+STATUS               - Show game status
+INSPECT              - Inspect current room
+MOVE floor room      - Move to another room
+COLLECT symbol       - Collect an item
+USE symbol           - Use an inventory item
+UNLOCK code          - Unlock the cabinet
+PREPARE              - Prepare the train (F5-R2)
+MAP                  - Show the building map
+GOALS                - Show the objectives checklist
+SAVE                 - Save the game to out/savegame.txt
+LOAD                 - Load the game from out/savegame.txt
+QUIT                 - Exit the game
+
+----------------------------------------
+Location: F1-R2
+Energy: 100 | Time: 50 | Score: 0
+
+Enter command: 
+========================================
+  BUILDING MAP
+========================================
+Floor 5  [F5-R1] [F5-R2] [F5-R3] [F5-R4] 
+Floor 4  [F4-R1] [F4-R2] [F4-R3] [F4-R4] 
+Floor 3  [F3-R1] [F3-R2] [F3-R3] [F3-R4] 
+Floor 2  [F2-R1] [F2-R2] [F2-R3] [F2-R4] 
+Floor 1  [F1-R1] [ YOU ] [F1-R3] [F1-R4] 
+
+Stairs: R1 (F1-F2, F2-F3, F4-F5) | Lift 1: R3 (F1-F2) | Lift 2: F2, F4, F5
+
+----------------------------------------
+Location: F1-R2
+Energy: 100 | Time: 50 | Score: 0
+
+Enter command: Master Key collected!
+Energy: 99 | Time: 49 | Score: 10
+
+----------------------------------------
+Location: F1-R2
+Energy: 99 | Time: 49 | Score: 10
+
+Enter command: Movement successful!
+New location: F1-R1
+Energy: 96 | Time: 47
+
+----------------------------------------
+Location: F1-R1
+Energy: 96 | Time: 47 | Score: 10
+
+Enter command: Movement successful!
+New location: F2-R1
+Energy: 94 | Time: 46
+
+----------------------------------------
+Location: F2-R1
+Energy: 94 | Time: 46 | Score: 10
+
+Enter command: Movement successful!
+New location: F3-R1
+Energy: 92 | Time: 45
+
+----------------------------------------
+Location: F3-R1
+Energy: 92 | Time: 45 | Score: 10
+
+Enter command: Movement successful!
+New location: F3-R2
+Energy: 90 | Time: 44
+
+----------------------------------------
+Location: F3-R2
+Energy: 90 | Time: 44 | Score: 10
+
+Enter command: 
+========== ROOM INSPECTION ==========
+Floor: 3 | Room: 2
+- Clue Digit 4 (4)
+Clue 4 discovered! +10 points
+- Fuse (*)
+
+Energy: 89 | Time: 43 | Score: 20
+
+----------------------------------------
+Location: F3-R2
+Energy: 89 | Time: 43 | Score: 20
+
+Enter command: Fuse collected!
+Energy: 88 | Time: 42 | Score: 20
+
+----------------------------------------
+Location: F3-R2
+Energy: 88 | Time: 42 | Score: 20
+
+Enter command: Movement successful!
+New location: F3-R3
+Energy: 85 | Time: 40
+
+----------------------------------------
+Location: F3-R3
+Energy: 85 | Time: 40 | Score: 20
+
+Enter command: Movement successful!
+New location: F3-R4
+Energy: 83 | Time: 39
+
+----------------------------------------
+Location: F3-R4
+Energy: 83 | Time: 39 | Score: 20
+
+Enter command: Lift Pass collected!
+Energy: 82 | Time: 38 | Score: 40
+
+----------------------------------------
+Location: F3-R4
+Energy: 82 | Time: 38 | Score: 40
+
+Enter command: Fuse installed successfully!
+Lift 2 is now operational!
+Energy: 81 | Time: 37 | Score: 60
+
+----------------------------------------
+Location: F3-R4
+Energy: 81 | Time: 37 | Score: 60
+
+Enter command: Movement successful!
+New location: F3-R3
+Energy: 79 | Time: 36
+
+----------------------------------------
+Location: F3-R3
+Energy: 79 | Time: 36 | Score: 60
+
+Enter command: Movement successful!
+New location: F3-R2
+Energy: 76 | Time: 34
+
+----------------------------------------
+Location: F3-R2
+Energy: 76 | Time: 34 | Score: 60
+
+Enter command: Movement successful!
+New location: F3-R1
+Energy: 74 | Time: 33
+
+----------------------------------------
+Location: F3-R1
+Energy: 74 | Time: 33 | Score: 60
+
+Enter command: Movement successful!
+New location: F2-R1
+Energy: 72 | Time: 32
+
+----------------------------------------
+Location: F2-R1
+Energy: 72 | Time: 32 | Score: 60
+
+Enter command: Movement successful!
+New location: F2-R2
+Energy: 70 | Time: 31
+
+----------------------------------------
+Location: F2-R2
+Energy: 70 | Time: 31 | Score: 60
+
+Enter command: Movement successful!
+New location: F5-R2
+Energy: 66 | Time: 28
+
+----------------------------------------
+Location: F5-R2
+Energy: 66 | Time: 28 | Score: 60
+
+Enter command: Movement successful!
+New location: F5-R3
+Energy: 64 | Time: 27
+
+----------------------------------------
+Location: F5-R3
+Energy: 64 | Time: 27 | Score: 60
+
+Enter command: Movement successful!
+New location: F5-R4
+Energy: 61 | Time: 25
+
+----------------------------------------
+Location: F5-R4
+Energy: 61 | Time: 25 | Score: 60
+
+Enter command: Observation Token collected: +15 Time
+Energy: 60 | Time: 39 | Score: 60
+
+----------------------------------------
+Location: F5-R4
+Energy: 60 | Time: 39 | Score: 60
+
+Enter command: Movement successful!
+New location: F5-R3
+Energy: 57 | Time: 37
+
+----------------------------------------
+Location: F5-R3
+Energy: 57 | Time: 37 | Score: 60
+
+Enter command: Movement successful!
+New location: F4-R3
+Energy: 53 | Time: 34
+
+----------------------------------------
+Location: F4-R3
+Energy: 53 | Time: 34 | Score: 60
+
+Enter command: 
+========== ROOM INSPECTION ==========
+Floor: 4 | Room: 3
+- Clue Digit 2 (2)
+Clue 2 discovered! +10 points
+
+Energy: 52 | Time: 33 | Score: 70
+
+----------------------------------------
+Location: F4-R3
+Energy: 52 | Time: 33 | Score: 70
+
+Enter command: Movement successful!
+New location: F5-R3
+Energy: 48 | Time: 30
+
+----------------------------------------
+Location: F5-R3
+Energy: 48 | Time: 30 | Score: 70
+
+Enter command: Cat Carrier collected!
+Energy: 47 | Time: 29 | Score: 70
+
+----------------------------------------
+Location: F5-R3
+Energy: 47 | Time: 29 | Score: 70
+
+Enter command: Movement successful!
+New location: F5-R2
+Energy: 45 | Time: 28
+
+----------------------------------------
+Location: F5-R2
+Energy: 45 | Time: 28 | Score: 70
+
+Enter command: Movement successful!
+New location: F4-R2
+Energy: 41 | Time: 25
+
+----------------------------------------
+Location: F4-R2
+Energy: 41 | Time: 25 | Score: 70
+
+Enter command: Medical Kit collected!
+Energy: 40 | Time: 24 | Score: 70
+
+----------------------------------------
+Location: F4-R2
+Energy: 40 | Time: 24 | Score: 70
+
+Enter command: Movement successful!
+New location: F4-R1
+Energy: 37 | Time: 22
+
+----------------------------------------
+Location: F4-R1
+Energy: 37 | Time: 22 | Score: 70
+
+Enter command: Passenger rescued! +100 points
+Energy: 36 | Time: 21 | Score: 170
+
+----------------------------------------
+Location: F4-R1
+Energy: 36 | Time: 21 | Score: 170
+
+Enter command: Movement successful!
+New location: F2-R1
+Energy: 32 | Time: 18
+
+----------------------------------------
+Location: F2-R1
+Energy: 32 | Time: 18 | Score: 170
+
+Enter command: Movement successful!
+New location: F3-R1
+Energy: 30 | Time: 17
+
+----------------------------------------
+Location: F3-R1
+Energy: 30 | Time: 17 | Score: 170
+
+Enter command: Movement successful!
+New location: F3-R2
+Energy: 28 | Time: 16
+
+----------------------------------------
+Location: F3-R2
+Energy: 28 | Time: 16 | Score: 170
+
+Enter command: Movement successful!
+New location: F3-R3
+Energy: 25 | Time: 14
+
+----------------------------------------
+Location: F3-R3
+Energy: 25 | Time: 14 | Score: 170
+
+Enter command: Cat secured! +100 points
+Energy: 24 | Time: 13 | Score: 270
+
+----------------------------------------
+Location: F3-R3
+Energy: 24 | Time: 13 | Score: 270
+
+Enter command: Movement successful!
+New location: F3-R2
+Energy: 21 | Time: 11
+
+----------------------------------------
+Location: F3-R2
+Energy: 21 | Time: 11 | Score: 270
+
+Enter command: Movement successful!
+New location: F3-R1
+Energy: 19 | Time: 10
+
+----------------------------------------
+Location: F3-R1
+Energy: 19 | Time: 10 | Score: 270
+
+Enter command: Movement successful!
+New location: F2-R1
+Energy: 17 | Time: 9
+
+----------------------------------------
+Location: F2-R1
+Energy: 17 | Time: 9 | Score: 270
+
+Enter command: Movement successful!
+New location: F5-R1
+Energy: 13 | Time: 6
+
+----------------------------------------
+Location: F5-R1
+Energy: 13 | Time: 6 | Score: 270
+
+Enter command: 
+========== ROOM INSPECTION ==========
+Floor: 5 | Room: 1
+- Clue Digit 7 (7)
+Clue 7 discovered! +10 points
+- Cabinet / Train Key (^)
+
+Energy: 12 | Time: 5 | Score: 280
+
+----------------------------------------
+Location: F5-R1
+Energy: 12 | Time: 5 | Score: 280
+
+Enter command: Cabinet unlocked!
+Train Key obtained! +40 points
+
+----------------------------------------
+Location: F5-R1
+Energy: 11 | Time: 4 | Score: 320
+
+Enter command: Movement successful!
+New location: F5-R2
+Energy: 9 | Time: 3
+
+----------------------------------------
+Location: F5-R2
+Energy: 9 | Time: 3 | Score: 320
+
+Enter command: Train prepared! +100 points
+Mission completed! +100 points
+
+====================================
+       MISSION COMPLETED!
+       THE LAST TRAIN
+====================================
+
+========== FINAL GAME STATUS ==========
+Final Score: 520
+Energy: 8
+Time: 2
+=======================================
+Summary written to out/game_summary.txt
