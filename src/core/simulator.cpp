@@ -35,9 +35,6 @@ static void toLowerCase(char* str)
     }
 }
 
-// =====================================================
-// FUNCTION 1: CHECK END CONDITIONS
-// =====================================================
 bool checkEndConditions(int energy, int time,
                         const bool objectives[NUM_OBJECTIVES])
 {
@@ -71,9 +68,6 @@ bool checkEndConditions(int energy, int time,
     return false;
 }
 
-// =====================================================
-// FUNCTION 2: HANDLE ROOM INSPECTION
-// =====================================================
 bool handleInspectCommand(
     int currentFloor,
     int currentRoom,
@@ -154,9 +148,6 @@ bool handleInspectCommand(
     return true;
 }
 
-// =====================================================
-// FUNCTION 3: HANDLE ITEM COLLECTION
-// =====================================================
 bool handleCollectCommand(
     char itemSymbol,
     int currentFloor,
@@ -308,9 +299,7 @@ bool handleCollectCommand(
     return true;
 }
 
-// =====================================================
-// FUNCTION 4: HANDLE ITEM USE
-// =====================================================
+
 bool handleUseCommand(
     char itemSymbol,
     int currentFloor,
@@ -425,9 +414,7 @@ bool handleUseCommand(
     return true;
 }
 
-// =====================================================
-// FUNCTION 5: HANDLE CABINET UNLOCK
-// =====================================================
+
 bool handleUnlockCabinetCommand(
     const char* code,
     int currentFloor,
@@ -483,9 +470,6 @@ bool handleUnlockCabinetCommand(
     return true;
 }
 
-// =====================================================
-// FUNCTION 6: HANDLE MOVEMENT
-// =====================================================
 bool handleMoveCommand(
     int targetFloor,
     int targetRoom,
@@ -576,9 +560,7 @@ bool handleMoveCommand(
     return true;
 }
 
-// =====================================================
-// FUNCTION 7: MAIN SIMULATION LOOP
-// =====================================================
+
 void runSimulation(
     int& playerFloor,
     int& playerRoom,
