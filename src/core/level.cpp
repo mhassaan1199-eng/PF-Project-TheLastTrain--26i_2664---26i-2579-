@@ -1,13 +1,12 @@
-#include "include/level.h"
-#include "include/util.h"
+#include "level.h"
+#include "util.h"
 
 #include <iostream>
 #include <cstdio>
 #include <cstring>
+#include <cstdlib>
 
-using namespace std;
 
-// Helper function: check if a character is a valid room entity symbol
 bool isEntitySymbol(char symbol)
 {
     switch (symbol)
@@ -28,14 +27,15 @@ bool isEntitySymbol(char symbol)
         case ENT_CABINET_TRAIN_KEY:
         case ENT_CAT_CARRIER:
         case ENT_OBSERVATION_TOKEN:
-            return true;
+
+            return true;  // This symbol is an entity
 
         default:
-            return false;
+            return false; // This symbol is not an entity
     }
 }
 
-// Helper function: add an entity to a room if there is space
+
 void addRoomEntity(
     int floor,
     int room,
@@ -43,38 +43,30 @@ void addRoomEntity(
     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
+    // Check if floor is valid
     if (floor < 0 || floor >= NUM_FLOORS)
         return;
 
+    // Check if room is valid
     if (room < 0 || room >= ROOMS_PER_FLOOR)
         return;
 
     if (entityCounts[floor][room] >= MAX_ENTITIES_PER_ROOM)
         return;
 
-    int idx = entityCounts[floor][room];
-    roomEntities[floor][room][idx] = symbol;
+    roomEntities[floor][room][entityCounts[floor][room]] = symbol;
+
     entityCounts[floor][room]++;
 }
 
-// Load building map from text file
 bool loadBuildingMap(
     const char* filename,
     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
-    // Step 1: Open the building file
-    FILE* file = fopen(filename, "r");
+  
 
-    if (file == NULL)
-    {
-        cout << "Error: Unable to open building map file: "
-             << filename << endl;
-        return false;
-    }
-
-    // Step 2: Initialize connections, entity counts, and entity slots
     for (int f = 0; f < NUM_FLOORS; f++)
     {
         for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++)
@@ -93,171 +85,312 @@ bool loadBuildingMap(
         }
     }
 
-    // Step 3: Read the building file line by line
-    char line[MAX_LINE_LEN];
-    char entityLine[MAX_LINE_LEN];
+    
 
-    while (fgets(line, MAX_LINE_LEN, file) != NULL)
+    for (int f = 0; f < NUM_FLOORS; f++)
     {
-        // Check if this line starts a floor (contains "F<floor>-R1")
-        for (int f = 0; f < NUM_FLOORS; f++)
+        FILE* file = fopen(filename, "r");
+
+        
+        if (file == nullptr)
+            return false;
+
+        char line[MAX_LINE_LEN];
+        char entityLine[MAX_LINE_LEN];
+
+        int floorNumber = f + 1;
+        bool found = false;
+
+        
+
+        while (fgets(line, sizeof(line), file))
         {
-            int floorNum = f + 1;
-            char firstRoomLabel[16];
-            sprintf(firstRoomLabel, "F%d-R1", floorNum);
+            char label[20];
 
-            if (strstr(line, firstRoomLabel) != NULL)
+            sprintf(label, "F%d-R1", floorNumber);
+
+            if (strstr(line, label) != nullptr)
             {
-                // Read the next line which holds room entities
-                if (fgets(entityLine, MAX_LINE_LEN, file) == NULL)
-                {
-                    fclose(file);
-                    return false;
-                }
-
-                // Find column index of each room label (F<floor>-R1 .. F<floor>-R4)
-                int labelCol[ROOMS_PER_FLOOR];
-                int labelLen[ROOMS_PER_FLOOR];
-                bool allRoomsFound = true;
-
-                for (int r = 0; r < ROOMS_PER_FLOOR; r++)
-                {
-                    char roomLabel[16];
-                    sprintf(roomLabel, "F%d-R%d", floorNum, r + 1);
-
-                    char* foundPos = strstr(line, roomLabel);
-                    if (foundPos == NULL)
-                    {
-                        allRoomsFound = false;
-                        break;
-                    }
-
-                    labelCol[r] = (int)(foundPos - line);
-                    labelLen[r] = (int)strlen(roomLabel);
-                }
-
-                if (!allRoomsFound)
-                {
-                    fclose(file);
-                    return false;
-                }
-
-                // Check horizontal connections between adjacent rooms
-                for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++)
-                {
-                    int startIdx = labelCol[r] + labelLen[r];
-                    int endIdx = labelCol[r + 1];
-
-                    for (int i = startIdx; i < endIdx; i++)
-                    {
-                        if (line[i] == CONN_DOOR ||
-                            line[i] == CONN_WINDOW ||
-                            line[i] == CONN_BLOCKED)
-                        {
-                            horizontalConn[f][r] = line[i];
-                            break;
-                        }
-
-                        // 'L' is a locked door unless followed by '1' or '2' (lift labels L1/L2)
-                        if (line[i] == 'L')
-                        {
-                            if (!(i + 1 < endIdx && (line[i + 1] == '1' || line[i + 1] == '2')))
-                            {
-                                horizontalConn[f][r] = CONN_LOCKED_DOOR;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                // Find right wall of the last room
-                int rightWall = labelCol[ROOMS_PER_FLOOR - 1] + 12;
-                for (int i = labelCol[ROOMS_PER_FLOOR - 1]; line[i] != '\0'; i++)
-                {
-                    if (line[i] == '|')
-                    {
-                        rightWall = i;
-                        break;
-                    }
-                }
-
-                // Place entities from entityLine into their matching room column range
-                for (int i = 0; entityLine[i] != '\0'; i++)
-                {
-                    char symbol = entityLine[i];
-
-                    if (!isEntitySymbol(symbol))
-                        continue;
-
-                    for (int r = 0; r < ROOMS_PER_FLOOR; r++)
-                    {
-                        int leftEdge = labelCol[r] - 2;
-                        int rightEdge = (r + 1 < ROOMS_PER_FLOOR)
-                                        ? (labelCol[r + 1] - 2)
-                                        : rightWall;
-
-                        if (i > leftEdge && i < rightEdge)
-                        {
-                            addRoomEntity(f, r, symbol, roomEntities, entityCounts);
-                            break;
-                        }
-                    }
-                }
+                found = true;
+                break;
             }
         }
-    }
+        
+        if (!found)
+        {
+            fclose(file);
+            return false;
+        }
 
-    // Step 4: Close the file
-    fclose(file);
+
+        // STEP D: Read the line containing entities
+
+        if (!fgets(entityLine, sizeof(entityLine), file))
+        {
+            fclose(file);
+            return false;
+        }
+
+
+        
+
+        for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++)
+        {
+            char label1[20];
+            char label2[20];
+
+            sprintf(label1, "F%d-R%d", floorNumber, r + 1);
+            sprintf(label2, "F%d-R%d", floorNumber, r + 2);
+
+            char* pos1 = strstr(line, label1);
+            char* pos2 = strstr(line, label2);
+
+            
+            if (pos1 == nullptr || pos2 == nullptr)
+                continue;
+
+            
+            char* p = pos1 + strlen(label1);
+
+            while (p < pos2)
+            {
+                
+                if (*p == 'D' || *p == 'W' || *p == '#')
+                {
+                    horizontalConn[f][r] = *p;
+                    break;
+                }
+
+                
+                if (*p == 'L')
+                {
+                    
+                    if (!(p + 1 < pos2 && (p[1] == '1' || p[1] == '2')))
+                    {
+                        horizontalConn[f][r] = CONN_LOCKED_DOOR;
+                        break;
+                    }
+                }
+
+                p++;
+            }
+        }
+
+        int labelCol[ROOMS_PER_FLOOR];
+
+        for (int r = 0; r < ROOMS_PER_FLOOR; r++)
+        {
+            char label[20];
+            sprintf(label, "F%d-R%d", floorNumber, r + 1);
+
+            char* pos = strstr(line, label);
+
+            if (pos == nullptr)
+            {
+                fclose(file);
+                return false;
+            }
+
+            labelCol[r] = (int)(pos - line);
+        }
+
+        int rightWall = labelCol[ROOMS_PER_FLOOR - 1] + 12;
+
+        for (int i = labelCol[ROOMS_PER_FLOOR - 1]; line[i] != '\0'; i++)
+        {
+            if (line[i] == '|')
+            {
+                rightWall = i;
+                break;
+            }
+        }
+
+        for (int i = 0; entityLine[i] != '\0'; i++)
+        {
+            char symbol = entityLine[i];
+
+            if (!isEntitySymbol(symbol))
+                continue;
+
+            int room = -1;
+
+            for (int r = 0; r < ROOMS_PER_FLOOR; r++)
+            {
+                int leftEdge = labelCol[r] - 2;
+                int rightEdge = (r + 1 < ROOMS_PER_FLOOR) ? labelCol[r + 1] - 2 : rightWall;
+
+                if (i > leftEdge && i < rightEdge)
+                {
+                    room = r;
+                    break;
+                }
+            }
+
+            if (room != -1)
+            {
+                addRoomEntity(f, room, symbol, roomEntities, entityCounts);
+            }
+        }
+
+        fclose(file);
+    }
 
     return true;
 }
 
-// Main function
-int main()
+
+bool loadInitialState(
+    const char* filename,
+    int& playerFloor,
+    int& playerRoom,
+    int& energy,
+    int& time,
+    int& score,
+    char inventory[MAX_INVENTORY_CAPACITY],
+    int& inventoryCount,
+    bool objectives[NUM_OBJECTIVES],
+    int& emergencyTripsLeft)
 {
-    // Declare arrays to store building information
-    char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];
-    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM];
-    int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR];
+    FILE* file = fopen(filename, "r");
 
-    // Load building information
-    bool result = loadBuildingMap(
-        "data/building.txt",
-        horizontalConn,
-        roomEntities,
-        entityCounts
-    );
+    // Check if the file opened successfully
+    if (file == nullptr)
+        return false;
 
-    if (result == false)
+
+    // STEP A: Set default values
+
+    playerFloor = 1;
+    playerRoom = 1;
+
+    energy = INITIAL_ENERGY;
+    time = INITIAL_TIME;
+    score = INITIAL_SCORE;
+
+    inventoryCount = 0;
+    emergencyTripsLeft = 0;
+
+
+    for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++)
     {
-        cout << "Building map could not be loaded." << endl;
-        return 1;
+        inventory[i] = ENT_NONE;
     }
 
-    cout << "\nBuilding map file read successfully!" << endl;
-
-    // Print summary of loaded connections and entities
-    for (int f = 0; f < NUM_FLOORS; f++)
+    for (int i = 0; i < NUM_OBJECTIVES; i++)
     {
-        cout << "\n--- Floor " << (f + 1) << " ---" << endl;
+        objectives[i] = false;
+    }
 
-        for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++)
+
+
+    char line[MAX_LINE_LEN];
+    bool playerSelects = false;
+
+    while (fgets(line, sizeof(line), file))
+    {
+        if (strstr(line, "START_ROOM: PLAYER_SELECTS") != nullptr)
         {
-            cout << "Conn R" << (r + 1) << "-R" << (r + 2)
-                 << ": " << horizontalConn[f][r] << endl;
+            playerSelects = true;
         }
 
-        for (int r = 0; r < ROOMS_PER_FLOOR; r++)
+        if (strstr(line, "INITIAL_ENERGY:") != nullptr)
         {
-            cout << "Room " << (r + 1) << " (" << entityCounts[f][r] << " entities): ";
-            for (int e = 0; e < entityCounts[f][r]; e++)
+            energy = atoi(strchr(line, ':') + 1);
+        }
+
+        if (strstr(line, "INITIAL_TIME:") != nullptr)
+        {
+            time = atoi(strchr(line, ':') + 1);
+        }
+        if (strstr(line, "INITIAL_SCORE:") != nullptr)
+        {
+            score = atoi(strchr(line, ':') + 1);
+        }
+    }
+
+    fclose(file);
+
+
+    if (playerSelects)
+    {
+        std::cout << "\n========== SELECT STARTING ROOM ==========\n";
+
+        bool valid = false;
+
+        while (!valid)
+        {
+            std::cout << "Enter floor number (1-" << NUM_FLOORS << "): ";
+            if (!(std::cin >> playerFloor))
             {
-                cout << roomEntities[f][r][e] << " ";
+                if (std::cin.eof()) return false;
+                std::cin.clear();
+                std::cin.ignore(10000, '\n');
+                playerFloor = 0;
             }
-            cout << endl;
+
+            std::cout << "Enter room number (1-" << ROOMS_PER_FLOOR << "): ";
+            if (!(std::cin >> playerRoom))
+            {
+                if (std::cin.eof()) return false;
+                std::cin.clear();
+                std::cin.ignore(10000, '\n');
+                playerRoom = 0;
+            }
+
+            valid = validateStartingRoom(playerFloor, playerRoom, nullptr);
+
+            if (!valid)
+            {
+                std::cout << "Invalid room. Please try again.\n";
+            }
         }
     }
 
-    return 0;
+    return true;
+}
+
+
+bool validateStartingRoom(
+    int startFloor,
+    int startRoom,
+    const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1])
+{
+    (void)horizontalConn;
+
+    // Check floor number
+    if (startFloor < 1 || startFloor > NUM_FLOORS)
+        return false;
+
+    
+    if (startRoom < 1 || startRoom > ROOMS_PER_FLOOR)
+        return false;
+
+    return true;
+}
+
+
+const char* getEntityName(char entitySymbol)
+{
+    switch (entitySymbol)
+    {
+        case ENT_MASTER_KEY:          return "Master Key";
+        case ENT_ENERGY_PACK:         return "Energy Pack";
+        case ENT_EMERGENCY_TOOLKIT:   return "Emergency Toolkit";
+        case ENT_CLUE_4:              return "Clue Digit 4";
+        case ENT_FUSE:                return "Fuse";
+        case ENT_CAT:                 return "Stranded Cat";
+        case ENT_CONTROL_PANEL:       return "Control Panel";
+        case ENT_LIFT_PASS:           return "Lift Pass";
+        case ENT_PASSENGER:           return "Passenger";
+        case ENT_MEDICAL_KIT:         return "Medical Kit";
+        case ENT_EMERGENCY_CARD:      return "Emergency Access Card";
+        case ENT_CLUE_2:              return "Clue Digit 2";
+        case ENT_CLUE_7:              return "Clue Digit 7";
+        case ENT_CABINET_TRAIN_KEY:   return "Cabinet / Train Key";
+        case ENT_CAT_CARRIER:         return "Cat Carrier";
+        case ENT_OBSERVATION_TOKEN:   return "Observation Token";
+
+        default:
+            return "Unknown Entity";
+    }
 }
